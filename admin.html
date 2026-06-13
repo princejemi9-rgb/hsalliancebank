@@ -1,0 +1,91 @@
+<!DOCTYPE html
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | HS Alliance Bank</title>
+  <link rel="stylesheet" href="styles/global.css" />
+  <link rel="stylesheet" href="styles/forms.css" />
+</head>
+<body>
+  <nav class="sidebar">
+    <img src="assets/logo.png" alt="HS Alliance Bank" class="bank-logo" style="height:50px;">
+    <ul>
+      <li><a href="dashboard.html">Overview</a></li>
+      <li><a href="send.html">Send Money</a></li>
+      <li><a href="receive.html">Receive Money</a></li>
+      <li><a href="transactions.html">Transactions</a></li>
+      <li><a href="cards.html">Cards</a></li>
+      <li><a href="bills.html">Bill Payments</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="contact.html">Support</a></li>
+      <li><a href="admin.html" class="active" data-nav="admin">Admin</a></li>
+      <li><a href="logout.html" class="logout" data-nav="logout">Logout</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <section class="form-section" style="max-width:900px">
+      <div class="page-header">
+        <h2>Admin Control Center</h2>
+        <p class="muted">Only authorized access allowed.</p>
+      </div>
+
+      <div id="adminLock" class="error-banner" style="display:none"></div>
+
+      <form id="adminForm" class="styled-form" style="margin-top:10px">
+        <h3>Account Settings</h3>
+
+        <label for="userFirstName">Dashboard first name</label>
+        <input type="text" id="userFirstName" value="Chala" />
+
+        <h3 style="margin-top:18px">User Preferences</h3>
+
+        <label for="adminCurrencySelect">Preferred Currency</label>
+        <select id="adminCurrencySelect">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+          <option value="NGN">NGN</option>
+        </select>
+
+        <label for="adminThemeSelect">Theme</label>
+        <select id="adminThemeSelect">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+
+
+        <button type="submit" class="btn-primary">Apply Changes</button>
+        <p class="small-text" style="text-align:left;">
+          Admin changes are saved to Firestore and used by the dashboard.
+        </p>
+
+        <hr style="opacity:0.2;margin:18px 0;" />
+
+        <h3>Bank Controls (Admin)</h3>
+
+        <label for="adminSavingsAmount">Savings Balance</label>
+        <input type="number" id="adminSavingsAmount" value="0" />
+
+        <label for="adminCheckingAmountOverride">Checking Balance</label>
+        <input type="number" id="adminCheckingAmountOverride" value="2950068" />
+
+        <label for="adminDarkModeEnabled" style="margin-top:10px;">Enable Dark Mode</label>
+        <select id="adminDarkModeEnabled">
+          <option value="off">Off</option>
+          <option value="on">On</option>
+        </select>
+
+        <button type="button" class="btn-secondary" id="adminApplyBankPrefs" style="margin-top:12px;">
+          Apply Bank Controls
+        </button>
+      </form>
+
+    </section>
+  </main>
+
+  <script type="module" src="scripts/admin.js"></script>
+</body>
+</html>
+

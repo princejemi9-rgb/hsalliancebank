@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | HS Alliance Bank</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/forms.css">
+</head>
+<body>
+
+  <nav class="sidebar">
+    <img src="assets/logo.png" alt="HS Alliance Bank" class="bank-logo" style="height:50px;">
+    <ul>
+      <li><a href="dashboard.html">Overview</a></li>
+      <li><a href="send.html">Send Money</a></li>
+      <li><a href="receive.html">Receive Money</a></li>
+      <li><a href="transactions.html">Transactions</a></li>
+      <li><a href="cards.html">Cards</a></li>
+      <li><a href="bills.html">Bill Payments</a></li>
+      <li><a href="profile.html" class="active">Profile</a></li>
+      <li><a href="contact.html">Support</a></li>
+
+      <li><a href="logout.html" class="logout">Logout</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <section class="profile-section">
+    <h2>My Profile</h2>
+    <div class="profile-container">
+
+      <!-- <img src="images/IMG-20260106-WA0015.jpg" style="height: 250px;" alt="Profile Picture" class="profile-pic"> -->
+
+      <div class="profile-pic-wrapper">
+        <img
+          id="profileImage"
+          src="images/Screenshot 2026-06-13 005730.png"
+          alt="Profile Picture"
+          class="profile-pic"
+        />
+
+        <label for="uploadPhoto" class="upload-overlay">
+          📷
+        </label>
+
+        <input
+          type="file"
+          id="uploadPhoto"
+          accept="image/*"
+          style="display:none;"
+        />
+      </div>
+
+
+      <form id="profileForm" class="styled-form">
+
+        <!-- Editable Personal Information -->
+        <h3>Personal Information</h3>
+        <input type="text" id="profileName" placeholder="Full Name" required value="chala sunan">
+        <input type="email" id="profileEmail" placeholder="Email Address" required title="Email Address">
+        <input type="text" id="profilePhone" placeholder="Phone Number" required value="+66 96 146 0745" title="Phone Number">
+        <input type="text" id="profileAddress" placeholder="Home Address" required value="Soi Hanchana 524/11 Jira, Nai muang Buriram 31000" title="Home Address">
+
+        <br><br>
+
+        <!-- Banking Information (Read Only, real) -->
+        <h3>Banking Details</h3>
+        <input type="text" value="Account Number: 3048291160" readonly>
+        <input type="text" value="Routing Number: 063100277" readonly>
+        <input type="text" value="SWIFT Code: HSBKUS33" readonly>
+        <input type="text" value="Account Type: Checking" readonly>
+        <input type="text" value="Member Since: March 12, 2011" readonly>
+
+        <br><br>
+
+        <button type="submit" class="btn-primary">Update Profile</button>
+      </form>
+    </div>
+    </section>
+  </main>
+
+  <script type="module" src="scripts/profile.js"></script>
+
+  <script type="module">
+    document.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        const guardSrc = 'scripts/auth-guard.js';
+        const existing = document.querySelector('script[src="' + guardSrc + '"]');
+        if (existing) existing.remove();
+        const s = document.createElement('script');
+        s.type = 'module';
+        s.src = guardSrc + '?t=' + Date.now();
+        document.body.appendChild(s);
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,803 @@
+
+/* === Mobile responsiveness patch (non-destructive) === */
+* { box-sizing: border-box; }
+html, body { width: 100%; overflow-x: hidden; }
+
+img, video { max-width: 100%; height: auto; }
+
+@media (max-width: 768px) {
+  body { padding: 0; margin: 0; }
+
+  .container, .wrapper, .content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 16px;
+  }
+
+  .navbar, .nav, header {
+    flex-direction: column !important;
+    align-items: center;
+  }
+
+  .hero, .hero-content {
+    text-align: center;
+    padding: 24px 16px;
+  }
+
+  .cards, .dashboard, .grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .card, .panel, .box {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  button, .btn {
+    width: 100%;
+  }
+}
+
+
+/* 📊 Dashboard + Data Visualization */
+
+/* Generic transaction table container (used by transactions.html) */
+.txTableContainer{
+  overflow-x:auto;
+}
+
+.tx-table-inner th, .tx-table-inner td{
+  padding:12px;
+  border-bottom:1px solid #eee;
+}
+
+.tx-table-inner th{
+  background: var(--lumina-light);
+  color: var(--lumina-dark);
+  font-weight:700;
+}
+
+.tx-table-inner tr:hover{background:#f8faff;}
+
+
+.dashboard-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 18px 0 34px;
+  gap: 28px;
+}
+
+
+.welcome-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 300px;
+  min-width: 300px;
+}
+
+.balance-info {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+}
+
+
+.welcome-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 300px;
+  min-width: 300px;
+  align-self: flex-start;
+  padding-top: 6px;
+}
+
+
+.welcome-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--lumina-dark);
+  line-height: 1.2;
+}
+
+.welcome-subtitle {
+  font-size: 0.9rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.balance-info {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+
+
+
+.balance-card {
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  min-width: 200px;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.balance-card .balance {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--lumina-blue);
+}
+
+.quick-actions {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+.action-buttons button {
+  margin: 10px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  background: var(--lumina-blue);
+  color: white;
+  transition: 0.3s;
+}
+.action-buttons button:hover {
+  background: var(--lumina-dark);
+}
+
+.chart-section {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.recent-transactions {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+.transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.transactions-table th, .transactions-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+.transactions-table th {
+  background: var(--lumina-light);
+  color: var(--lumina-dark);
+}
+.transactions-table td:nth-child(3) {
+  font-weight: bold;
+}
+
+.main-content .card-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  /* padding-left: 300px; */
+}
+.card {
+  background: linear-gradient(135deg, var(--lumina-blue), var(--lumina-dark));
+  color: white;
+  border-radius: 12px;
+  padding: 20px;
+  width: 250px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.card h4 { margin-bottom: 10px; }
+
+.contact-section .support-info {
+  margin-top: 30px;
+}
+.contact-section ul {
+  list-style: none;
+  margin-top: 10px;
+}
+.contact-section ul li {
+  margin: 8px 0;
+}
+
+.dashboard-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 280px; /* give table more room */
+  gap: 20px;
+  align-items: start;
+}
+
+/* Premium right panel card */
+.summary-box {
+  background: #fff;
+  padding: 10px 14px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+  min-height: unset;
+  height: fit-content;
+  position: sticky;
+  top: 24px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.summary-box:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 35px rgba(0,0,0,0.08);
+}
+
+
+
+/* tighten spacing inside monthly summary */
+.summary-box h4{
+  margin: 0 0 6px;
+}
+
+.summary-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+/* Remove extra vertical air around the divider + footer */
+.summary-box hr{
+  margin: 8px 0;
+}
+
+.summary-box small{
+  display: block;
+  margin-top: 4px;
+}
+
+
+.summary-box .summary-row p{
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.summary-box .summary-row strong{
+  font-size: 14px;
+}
+
+/* Tiny analytics section */
+.summary-mini {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(2, 6, 23, 0.06);
+}
+
+.summary-mini-title{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.summary-mini-title span:first-child{
+  font-weight: 700;
+  color: var(--lumina-dark);
+}
+
+.summary-mini-title span:last-child{
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.summary-mini-chart{
+  width: 100%;
+  height: 90px;
+  display:block;
+}
+
+
+/* nav page tabs */
+.tabs{display:flex;gap:8px}
+.tab{padding:8px 12px;border-radius:10px;background:transparent;border:1px solid rgba(2,6,23,0.04);cursor:pointer}
+.tab.active{background:linear-gradient(90deg,#eaf2ff,#fff);border-color:rgba(11,108,255,0.12)}
+
+.card-info-panel {
+  position: absolute;
+  top: 120px;
+  right: 40px;
+  width: 300px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  font-size: 14px;
+}
+
+.card-info-panel h3,
+.card-info-panel h4 {
+  margin-bottom: 12px;
+  color: #0b2a55;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.info-row span {
+  color: #6b7280;
+}
+
+.status.active {
+  color: #16a34a;
+}
+
+.card-info-panel hr {
+  margin: 15px 0;
+  border: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+.txn-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.txn-list li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.selected-card {
+  outline: 3px solid #2563eb;
+  outline-offset: 4px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-box {
+  background: #fff;
+  width: 320px;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+/* ==============================
+   DASHBOARD RESPONSIVE FIXES
+============================== */
+
+@media (max-width: 900px) {
+  .balance-info {
+    flex-wrap: wrap;
+  }
+
+  .balance-card {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .quick-actions {
+    padding: 15px;
+  }
+
+  .action-buttons {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .action-buttons button {
+    width: 100%;
+  }
+}
+
+
+
+
+
+/* ===== FINAL MOBILE DASHBOARD REPAIR ===== */
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 14px 16px !important;
+  }
+
+  .sidebar .bank-logo,
+  .sidebar-logo {
+    display: block !important;
+    height: 44px !important;
+    width: auto !important;
+    margin: 0 0 12px !important;
+  }
+
+  .sidebar ul {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    padding: 0 0 4px !important;
+    margin: 0 !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sidebar ul li {
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+
+  .sidebar ul li a {
+    padding: 9px 12px !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    padding: 22px 16px !important;
+  }
+
+  .dashboard-header {
+    display: block !important;
+    padding: 4px 0 20px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .welcome-stack {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding-top: 0 !important;
+    margin-bottom: 18px !important;
+  }
+
+  .welcome-title {
+    font-size: 1.35rem !important;
+  }
+
+  .welcome-subtitle {
+    font-size: 0.95rem !important;
+  }
+
+  .balance-info {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .balance-card,
+  .dashboard-header > .card {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 0 14px !important;
+    padding: 18px !important;
+  }
+
+  .balance-card h3 {
+    font-size: 1.05rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .balance-card .balance {
+    font-size: clamp(1.7rem, 8vw, 2.35rem) !important;
+    line-height: 1.15 !important;
+    word-break: break-word;
+  }
+
+  .quick-actions {
+    padding: 16px !important;
+    margin-bottom: 22px !important;
+  }
+
+  .quick-actions > div:first-child {
+    align-items: flex-start !important;
+    gap: 12px !important;
+    flex-direction: column !important;
+  }
+
+  .tabs {
+    width: 100% !important;
+    overflow-x: auto !important;
+  }
+
+  .tab {
+    width: auto !important;
+    flex: 1 0 auto !important;
+  }
+
+  .action-buttons button {
+    width: 100% !important;
+    margin: 8px 0 !important;
+    min-height: 52px !important;
+    font-size: 1rem !important;
+  }
+
+  .dashboard-grid {
+    display: block !important;
+    margin-top: 24px !important;
+  }
+
+  .transactions-box,
+  .recent-transactions {
+    width: 100% !important;
+    overflow-x: auto !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  .transactions-table {
+    min-width: 640px !important;
+    font-size: 14px !important;
+    background: #fff !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+  }
+
+  .transactions-table th,
+  .transactions-table td {
+    padding: 12px 10px !important;
+    white-space: nowrap !important;
+  }
+
+  .transactions-table td:nth-child(2) {
+    white-space: normal !important;
+    min-width: 190px !important;
+  }
+
+  .summary-box {
+    position: static !important;
+    width: 100% !important;
+    margin-top: 20px !important;
+  }
+}
+
+
+/* ===== FINAL PHONE LAYOUT + BALANCE DISPLAY PATCH ===== */
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden !important;
+    background: var(--lumina-light) !important;
+  }
+
+  .sidebar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 20 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 12px 14px !important;
+    display: block !important;
+  }
+
+  .sidebar .bank-logo,
+  .sidebar-logo {
+    height: 38px !important;
+    width: auto !important;
+    margin: 0 0 10px 0 !important;
+  }
+
+  .sidebar ul,
+  .sidebar nav ul {
+    list-style: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    margin: 0 !important;
+    padding: 0 0 4px 0 !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none;
+  }
+
+  .sidebar ul::-webkit-scrollbar { display: none; }
+
+  .sidebar ul li,
+  .sidebar nav ul li {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .sidebar ul li a,
+  .sidebar nav ul li a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 36px !important;
+    padding: 8px 12px !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+    line-height: 1 !important;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 20px 16px 36px !important;
+  }
+
+  .dashboard-header {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    padding: 0 0 22px !important;
+    margin-bottom: 8px !important;
+    align-items: stretch !important;
+  }
+
+  .welcome-stack {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 0 8px !important;
+  }
+
+  .welcome-title {
+    font-size: 1.25rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .welcome-subtitle {
+    font-size: 0.92rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .balance-info {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  .balance-card,
+  .dashboard-header > .card {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 18px !important;
+    border-radius: 16px !important;
+  }
+
+  .balance-card h3 {
+    font-size: 1.05rem !important;
+    line-height: 1.25 !important;
+    margin-bottom: 8px !important;
+  }
+
+  .balance-card .balance {
+    font-size: clamp(1.75rem, 8vw, 2.35rem) !important;
+    line-height: 1.1 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .quick-actions {
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .quick-actions > div:first-child {
+    display: block !important;
+  }
+
+  .tabs {
+    display: flex !important;
+    gap: 8px !important;
+    margin-top: 10px !important;
+    overflow-x: auto !important;
+  }
+
+  .tab {
+    width: auto !important;
+    flex: 1 0 auto !important;
+  }
+
+  .action-buttons button {
+    width: 100% !important;
+    margin: 8px 0 !important;
+    min-height: 52px !important;
+    font-size: 1rem !important;
+  }
+
+  .dashboard-grid {
+    display: block !important;
+    margin-top: 22px !important;
+  }
+
+  .transactions-box,
+  .recent-transactions,
+  .transactions-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .transactions-table,
+  .tx-table-inner {
+    width: max-content !important;
+    min-width: 720px !important;
+    table-layout: auto !important;
+    border-collapse: collapse !important;
+    background: #fff !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    font-size: 14px !important;
+  }
+
+  .transactions-table th,
+  .transactions-table td,
+  .tx-table-inner th,
+  .tx-table-inner td {
+    white-space: nowrap !important;
+    padding: 12px 14px !important;
+    line-height: 1.35 !important;
+  }
+
+  .transactions-table td:nth-child(2),
+  .tx-table-inner td:nth-child(2) {
+    min-width: 230px !important;
+    white-space: normal !important;
+  }
+
+  .summary-box {
+    position: static !important;
+    width: 100% !important;
+    margin-top: 18px !important;
+  }
+}

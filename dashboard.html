@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HS Alliance Bank | Dashboard</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/dashboard.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav class="sidebar">
+    <img src="assets/logo.png" alt="HS Alliance Bank" class="bank-logo" style="height:50px;">
+    <ul>
+      <li><a href="dashboard.html" class="active">Overview</a></li>
+
+      <li><a href="send.html">Send Money</a></li>
+      <li><a href="receive.html">Receive Money</a></li>
+      <li><a href="transactions.html">Transactions</a></li>
+      <li><a href="cards.html">Cards</a></li>
+      <li><a href="bills.html">Bill Payments</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="contact.html">Support</a></li>
+
+      <li><a href="logout.html" class="logout">Logout</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <header class="dashboard-header">
+      <div class="welcome-stack">
+        <div class="welcome-title">Welcome back, <span id="userFirstName">Chala</span> 👋</div>
+        <div class="welcome-subtitle">Manage your accounts and recent activity</div>
+      </div>
+
+      <div class="balance-info">
+        <div class="balance-card">
+          <h3>Checking Balance</h3>
+          <p class="balance" id="checkingBalance" aria-live="polite">$2,950,068.00</p>
+        </div>
+
+
+
+        <div class="balance-card">
+          <h3>Savings Account</h3>
+          <p class="balance" id="savingsBalance" aria-live="polite">$7,000.00</p>
+        </div>
+      </div>
+      <div class="card panel" style="background: linear-gradient(135deg, var(--lumina-blue), var(--lumina-dark));">
+        <p class="label" style="opacity:.9;">Total Cards</p>
+        <h2 style="margin-top:6px;">1 Active</h2>
+      </div>
+    </header>
+
+    <section class="quick-actions">
+      <!-- <h3>Quick Actions</h3> -->
+
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-weight:800">Quick Actions</div>
+        <div class="tabs">
+          <button class="tab active">Today</button>
+          <button class="tab">Week</button>
+          <button class="tab">Month</button>
+        </div>
+      </div>
+      <div class="action-buttons">
+        <button onclick="window.location.href='send.html'">💸 Send Money</button>
+        <button onclick="window.location.href='receive.html'">📥 Receive</button>
+        <button onclick="window.location.href='bills.html'">💡 Pay Bills</button>
+        <button onclick="window.location.href='cards.html'">💳 View Cards</button>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+
+      <!-- Recent Transactions -->
+      <div class="transactions-box">
+        <h3>Recent Transactions</h3>
+
+        <table class="transactions-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Method</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody id="transactionsTableBody">
+            
+            
+            <tr>
+              <td>2026-06-22</td>
+              <td>Monthly Maintenance Fee</td>
+              <td>Fees</td>
+              <td class="debit">-$54.00</td>
+            </tr>
+
+            <tr>
+              <td>2026-05-22</td>
+              <td>Monthly Maintenance Fee</td>
+              <td>Fees</td>
+              <td class="debit">-$54.00</td>
+            </tr>
+
+            <tr>
+              <td>2026-04-22</td>
+              <td>Monthly Maintenance Fee</td>
+              <td>Fees</td>
+              <td class="debit">-$54.00</td>
+            </tr>
+
+            <tr>
+              <td>2026-03-22</td>
+              <td>Monthly Maintenance Fee</td>
+              <td>Fees</td>
+              <td class="debit">-$54.00</td>
+            </tr>
+
+            <tr>
+              <td>2026-02-22</td>
+              <td>Monthly Maintenance Fee</td>
+              <td>Fees</td>
+              <td class="debit">-$54.00</td>
+            </tr>
+
+            <tr>
+              <td>2026-01-22</td>
+              <td>Monthly Maintenance Fee</td>
+              <td>Fees</td>
+              <td class="debit">-$54.00</td>
+            </tr>
+
+            <tr>
+              <td>Dec 24</td>
+              <td>Acme Corporation</td>
+              <td>Wire Transfer</td>
+              <td class="credit">+$120,000.00</td>
+            </tr>
+
+            
+            <tr>
+              <td>Dec 20</td>
+              <td>Global Imports</td>
+              <td>Wire Transfer</td>
+              <td class="debit">-$7,500.00</td>
+            </tr>
+            <tr>
+              <td>Dec 05</td>
+              <td>John harris</td>
+              <td>Transfer</td>
+              <td class="credit">+$30,000.00</td>
+            </tr>
+            <tr>
+              <td>Nov 30</td>
+              <td>Card Purchase</td>
+              <td>Debit Card</td>
+              <td class="debit">-$420.75</td>
+            </tr>
+            <tr>
+              <td>Nov 12</td>
+              <td>Payroll Deposit</td>
+              <td>Direct Deposit</td>
+              <td class="credit">+$7,800.50</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Summary -->
+      <aside class="summary-box">
+        <h4>Monthly Summary</h4>
+
+        <div class="summary-row">
+          <p>💰 Total Incoming</p>
+          <strong>$182,450.00</strong>
+        </div>
+
+        <div class="summary-row">
+          <p>📤 Total Outgoing</p>
+          <strong>$14,920.30</strong>
+        </div>
+
+        <div class="summary-row">
+          <p>🕒 Pending Transfers</p>
+          <strong>$3,780.00</strong>
+        </div>
+
+        <div class="summary-row">
+          <p>💳 Card Spending</p>
+          <strong>$1,265.40</strong>
+        </div>
+
+        <div class="summary-row">
+          <p>🧾 Bills Paid</p>
+          <strong>$820.00</strong>
+        </div>
+
+
+        <hr style="opacity:0.2;margin:10px 0;">
+
+
+        <small>Updated automatically · Last sync: 5 min ago</small>
+
+      </aside>
+
+
+    </section>
+  </main>
+
+  <script type="module" src="scripts/charts.js"></script>
+  <script type="module" src="scripts/data.js"></script>
+  <script type="module" src="scripts/app.js"></script>
+  <script>
+
+
+
+
+
+
+
+    // Dashboard balances now load from Firestore in scripts/app.js.
+    const name = localStorage.getItem('dashboardFirstName');
+    const el = document.getElementById('userFirstName');
+    if (name && el) el.textContent = name;
+  </script>
+
+  <script type="module" src="scripts/auth-guard.js"></script>
+
+  <script type="module">
+    // Keep nav state deterministic even with browser back/forward cache.
+    document.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        // Force auth-guard to re-run by reloading the module.
+        const guardSrc = 'scripts/auth-guard.js';
+        const existing = document.querySelector('script[src="' + guardSrc + '"]');
+        if (existing) existing.remove();
+        const s = document.createElement('script');
+        s.type = 'module';
+        s.src = guardSrc + '?t=' + Date.now();
+        document.body.appendChild(s);
+      }
+    });
+  </script>
+
+</body>
+</html>
+

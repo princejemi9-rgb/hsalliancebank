@@ -1,0 +1,10 @@
+.bank-warning-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:9999}
+.bank-warning{background:#fff;max-width:420px;width:92%;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.2);border-left:6px solid #f5c542;padding:18px}
+.bank-warning h3{margin:0 0 6px;font-size:18px}
+.bank-warning p{margin:0 0 12px;color:#444;line-height:1.45}
+.bank-warning .row{display:flex;gap:10px;align-items:center}
+.bank-warning .icon{font-size:22px}
+.bank-warning .actions{display:flex;gap:10px;justify-content:flex-end}
+.bank-warning .btn{padding:8px 14px;border-radius:8px;border:0;cursor:pointer}
+.bank-warning .btn.primary{background:#f5c542}
+.bank-warning .btn.ghost{background:#f1f1f1}

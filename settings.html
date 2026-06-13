@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | HS Alliance Bank</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/forms.css">
+</head>
+<body>
+  <div class="nav-back"><a href="dashboard.html">← Back to Dashboard</a></div>
+  <section class="form-section">
+    <h2>Settings</h2>
+    <form id="settingsForm" class="styled-form">
+      <label>Preferred Currency</label>
+      <select id="currencySelect" title="Preferred Currency">
+        <option>USD</option>
+        <option>EUR</option>
+        <option>GBP</option>
+        <option>NGN</option>
+      </select>
+      <label>Theme</label>
+      <select id="themeSelect" title="Theme">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button type="submit" class="btn-primary">Save Settings</button>
+    </form>
+  </section>
+  <script type="module" src="scripts/app.js"></script>
+</body>
+</html>
+

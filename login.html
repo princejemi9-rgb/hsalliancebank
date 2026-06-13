@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HS Alliance Bank | Login</title>
+  <link rel="stylesheet" href="styles/forms.css">
+  <link rel="stylesheet" href="styles/global.css">
+</head>
+<body class="auth-page">
+  <div class="auth-container">
+    <div class="auth-left">
+      <img src="assets/logo.png" alt="HS Alliance Bank" class="bank-logo">
+
+      <h2>Welcome back to HS Alliance Bank</h2>
+      <p>Sign in to access your dashboard, manage your finances, and stay on top of your money.</p>
+
+      <div class="auth-trust">
+        <div>🔒 Bank-grade security</div>
+        <div>💳 Trusted by 120,000+ customers</div>
+        <div>🌍 Secure access worldwide</div>
+      </div>
+
+    </div>
+    <div class="auth-right">
+
+      <form id="loginForm" class="auth-form">
+        <div id="loginError" class="error-banner" style="display:none;"></div>
+
+
+        <h3>Welcome Back</h3>
+        <p class="auth-subtext">Sign in to your HS Alliance account</p>
+
+        <input type="email" id="loginEmail" placeholder="Email address" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+
+        <div class="auth-row">
+          <button type="button" id="loginBtn" class="btn-primary">Login</button>
+        </div>
+
+        <div class="auth-links">
+          <button type="button" id="resetBtn" class="link-btn">Forgot password?</button>
+        </div>
+
+        <p class="small-text">
+          Don’t have an account?
+          <a href="register.html">Create one</a>
+        </p>
+      </form>
+
+    </div>
+  </div>
+  <!-- <script type="module" src="scripts/firebase.js"></script> -->
+  <script type="module" src="scripts/auth.js"></script>
+
+</body>
+</html>

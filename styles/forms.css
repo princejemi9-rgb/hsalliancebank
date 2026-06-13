@@ -1,0 +1,344 @@
+/* Centered auth card (used by register.html/login.html when needed) */
+.auth-centered-box {
+  width: 100%;
+  max-width: 420px;
+  margin: 60px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* === Mobile responsiveness patch (non-destructive) === */
+
+* { box-sizing: border-box; }
+html, body { width: 100%; overflow-x: hidden; }
+
+img, video { max-width: 100%; height: auto; }
+
+@media (max-width: 768px) {
+  body { padding: 0; margin: 0; }
+
+  .container, .wrapper, .content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 16px;
+  }
+
+  .navbar, .nav, header {
+    flex-direction: column !important;
+    align-items: center;
+  }
+
+  .hero, .hero-content {
+    text-align: center;
+    padding: 24px 16px;
+  }
+
+  .cards, .dashboard, .grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .card, .panel, .box {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  button, .btn {
+    width: 100%;
+  }
+}
+
+
+/* 🧾 Forms & Authentication Pages */
+
+.auth-page {
+  background: linear-gradient(to right, var(--lumina-dark), var(--lumina-blue));
+  color: white;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-container {
+  display: flex;
+  width: 80%;
+  max-width: 1000px;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+}
+
+.auth-left {
+  flex: 1;
+  background: linear-gradient(to bottom right, var(--lumina-blue), var(--lumina-dark));
+  color: white;
+  padding: 50px;
+}
+.auth-left .auth-logo {
+  width: 120px;
+  margin-bottom: 30px;
+}
+
+.auth-right {
+  flex: 1;
+  padding: 50px;
+}
+
+.auth-form h3 {
+  margin-bottom: 20px;
+  color: var(--lumina-dark);
+}
+.auth-form input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+.auth-form button {
+  width: 100%;
+  margin-top: 15px;
+}
+.small-text {
+  text-align: center;
+  margin-top: 10px;
+  color: #222;
+}
+.small-text a {
+  color: var(--lumina-blue);
+  text-decoration: none;
+}
+
+.form-section, .receive-section, .profile-section {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+}
+
+.styled-form input, .styled-form select, .styled-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.qr-code {
+  width: 150px;
+  margin-top: 20px;
+}
+
+/* ==============================
+   FORM MOBILE IMPROVEMENTS
+============================== */
+
+@media (max-width: 600px) {
+  form {
+    padding: 0;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* ==============================
+   TRANSFER STATUS – FINTECH UI
+============================== */
+
+.status-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: #f5f8ff;
+  border: 1px solid #dbe4ff;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #0033aa;
+}
+
+.loader {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #cfd8ff;
+  border-top: 3px solid #0044cc;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+#otpBox input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+}
+
+#otpBox button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.auth-subtext {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.auth-row {
+  margin-top: 10px;
+}
+
+.auth-links {
+  text-align: right;
+  margin-top: 10px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #0057ff;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.success-banner {
+  background: #e6f9f0;
+  color: #0a7a4f;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 15px;
+  border: 1px solid #b7ebd4;
+}
+
+.error-banner {
+  background: #fdecea;
+  color: #b42318;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 15px;
+  border: 1px solid #f5c2c0;
+}
+
+
+/* ===== MOBILE STACK FIX (NON-DESTRUCTIVE) ===== */
+@media (max-width: 768px) {
+  .login-container,
+  .auth-container,
+  .form-wrapper {
+    flex-direction: column !important;
+  }
+
+  .login-left,
+  .login-right {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .login-left {
+    margin-bottom: 2rem;
+  }
+}
+
+.info-banner {
+  background: #eef4ff;
+  padding: 12px;
+  border-left: 4px solid #1f5fff;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.bill-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.bill-card {
+  background: #fff;
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.saved-billers,
+.recent-bills {
+  margin-top: 30px;
+}
+
+.saved-billers ul {
+  list-style: none;
+  padding: 0;
+}
+
+.saved-billers li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  background: #f9f9f9;
+  margin-bottom: 8px;
+  border-radius: 6px;
+}
+
+.recent-bills table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.recent-bills th,
+.recent-bills td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.paid {
+  color: green;
+  font-weight: 600;
+}
+
+.pending {
+  color: orange;
+  font-weight: 600;
+}
+
+.auth-trust {
+  margin-top: auto;
+  padding-top: 30px;
+  font-size: 0.85rem;
+  opacity: 0.85;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-left {
+  display: flex;
+  flex-direction: column;
+}
+
+

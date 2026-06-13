@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HS Alliance Bank | Card</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="styles/global.css" />
+
+<style>
+    /* Local overrides only (UI upgrade handled via shared/global CSS where possible) */
+
+    .page {
+      max-width: 560px;
+      margin: auto;
+      padding: 20px 14px;
+    }
+
+    h2 { margin-bottom: 16px; }
+
+    .card-wrapper {
+      perspective: 1200px;
+      margin-bottom: 24px;
+    }
+
+    .bank-card {
+      width: 100%;
+      height: 210px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0b5ed7, #003d99);
+      color: #fff;
+      padding: 22px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+    }
+
+    .card-number {
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+      margin: 30px 0;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .action-btn {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .action-btn:hover { background: #f0f4ff; }
+
+    .card-info {
+      background: #fff;
+      padding: 18px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .card-info h4 { margin-bottom: 12px; }
+
+    .transaction {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f1f1;
+    }
+
+    .transaction:last-child { border-bottom: none; }
+
+    .transaction small {
+      color: #6b7280;
+      display: block;
+    }
+
+    /* Use shared colors from global.css (avoid duplicate definitions) */
+
+    .btn-outline {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #0b5ed7;
+      background: transparent;
+      color: #0b5ed7;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="sidebar">
+    <img src="assets/logo.png" alt="HS Alliance Bank" class="bank-logo" style="height:50px;">
+    <ul>
+      <li><a href="dashboard.html">Overview</a></li>
+      <li><a href="send.html">Send Money</a></li>
+      <li><a href="receive.html">Receive Money</a></li>
+      <li><a href="transactions.html">Transactions</a></li>
+      <li><a href="cards.html" class="active">Cards</a></li>
+      <li><a href="bills.html">Bill Payments</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="contact.html">Support</a></li>
+
+      <li><a href="logout.html" class="logout">Logout</a></li>
+      <li style="display:none" aria-hidden="true">&nbsp;</li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <div class="page">
+      <h2>Your Card</h2>
+
+      <!-- CARD -->
+
+      <div class="card-wrapper">
+        <div id="mainCard" class="bank-card mastercard-style">
+
+        <!-- FRONT -->
+        <div class="card-face card-front">
+
+          <div class="card-top">
+            <img src="assets/chip.png" class="card-chip" alt="Chip">
+            <span class="card-brand">MasterCard</span>
+          </div>
+
+          <div class="card-number">
+            5412&nbsp;&nbsp;5454&nbsp;&nbsp;5112&nbsp;&nbsp;4422
+            <p style="font-size: xx-small;">5412</p>
+          </div>
+
+          <div class="card-bottom">
+            <div class="card-holder">
+<strong data-account-name>AUSTINE MILLER</strong>
+            </div>
+
+            <div class="card-expiry">
+              <span>VALID THRU</span>
+              <strong>12/28</strong>
+            </div>
+
+            <img src="assets/mastercard-logo.png.png" class="mc-logo" alt="MC">
+          </div>
+
+        </div>
+
+        <!-- BACK -->
+        <div class="card-face card-back">
+
+          <div class="magnetic-strip"></div>
+
+          <div class="cvv-row">
+            <span>CVV</span>
+            <div class="cvv-box">678</div>
+          </div>
+
+          <div class="card-back-note">
+            This card is issued by HS Alliance Bank.
+            Authorized use only.
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ACTIONS -->
+    <div class="actions">
+      <button class="action-btn" onclick="flipCard()">Flip</button>
+      <button class="action-btn" onclick="deactivateCard()">Freeze</button>
+      <button class="action-btn" onclick="blockCard()">Block</button>
+    </div>
+
+    <!-- SPENDING SUMMARY -->
+    <div class="card-info">
+      <h4>Monthly Spending</h4>
+      <p><strong>Total Spent:</strong> $84,500</p>
+      <p><strong>Daily Limit:</strong> $250,000</p>
+
+      <div style="margin-top:10px;">
+        <div style="height:8px;background:#e5e7eb;border-radius:6px;">
+          <div style="width:34%;height:100%;background:#0b5ed7;border-radius:6px;"></div>
+        </div>
+        <small>34% of limit used</small>
+      </div>
+    </div>
+
+    <!-- TRANSACTIONS -->
+    <div class="card-info">
+      <h4>Recent Transactions</h4>
+
+      <div class="transaction">
+        <div>
+          <strong>Amazon</strong>
+          <small>Online purchase • Today</small>
+        </div>
+        <span class="debit">- $18,500</span>
+      </div>
+
+      <div class="transaction">
+        <div>
+          <strong>Netflix</strong>
+          <small>Subscription • Yesterday</small>
+        </div>
+        <span class="debit">- $4,500</span>
+      </div>
+
+      <div class="transaction">
+        <div>
+          <strong>Salary Credit</strong>
+          <small>Transfer • 2 days ago</small>
+        </div>
+        <span class="credit">+ $250,000</span>
+      </div>
+
+      <button class="btn-outline">View Full Statement</button>
+    </div>
+    </div>
+  </main>
+
+  <!-- KEEP YOUR EXISTING JS FILE -->
+  <script type="module">
+    import { patchAccountNameInDOM } from "./scripts/account-ui.js";
+    document.addEventListener('DOMContentLoaded', () => patchAccountNameInDOM());
+  </script>
+
+  <script type="module" src="scripts/app.js"></script>
+
+  <script type="module">
+    document.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        const guardSrc = 'scripts/auth-guard.js';
+        const existing = document.querySelector('script[src="' + guardSrc + '"]');
+        if (existing) existing.remove();
+        const s = document.createElement('script');
+        s.type = 'module';
+        s.src = guardSrc + '?t=' + Date.now();
+        document.body.appendChild(s);
+      }
+    });
+  </script>
+
+</body>
+</html>

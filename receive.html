@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receive Money | HS Alliance Bank</title>
+
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/forms.css">
+
+  <style>
+    .copy-btn {
+      background: var(--lumina-blue);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .copy-btn:hover {
+      opacity: 0.9;
+    }
+
+    .reference-box {
+      background: #f7f9ff;
+      padding: 12px;
+      border-left: 4px solid var(--lumina-blue);
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="sidebar">
+    <img src="assets/logo.png" alt="HS Alliance Bank" class="bank-logo" style="height:50px;">
+
+    <ul>
+      <li><a href="dashboard.html">Overview</a></li>
+      <li><a href="send.html">Send Money</a></li>
+      <li><a href="receive.html" class="active">Receive Money</a></li>
+      <li><a href="transactions.html">Transactions</a></li>
+      <li><a href="cards.html">Cards</a></li>
+      <li><a href="bills.html">Bill Payments</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="contact.html">Support</a></li>
+
+      <li><a href="logout.html" class="logout">Logout</a></li>
+      <li style="display:none" aria-hidden="true">&nbsp;</li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <section class="form-section">
+    <h2>Receive Money</h2>
+
+    <!-- Payment Reference -->
+    <div class="reference-box" id="paymentRefBox">
+      Payment Reference: <span id="paymentRef">AUTO-GENERATED</span>
+    </div>
+
+    <form class="styled-form">
+
+      <!-- NEW REAL BANK DETAILS ADDED -->
+      <label style="display:none" aria-hidden="true">Account Holder</label>
+      <input type="text" value="Account Holder: Chala Sunan" disabled placeholder="Account Holder" data-account-name-input data-account-name-prefix="Account Holder: " />
+      <input type="text" value="Bank Name: HS Alliance Bank" disabled placeholder="Bank Name" />
+
+      <!-- EXISTING ACCOUNT DETAILS -->
+      <input type="text" value="Account Number: 3048291160" disabled placeholder="Account Number" />
+      <input type="text" value="Routing Number: 063100277" disabled placeholder="Routing Number" />
+      <input type="text" value="SWIFT Code: HSBKUS33" disabled placeholder="SWIFT Code" />
+
+
+      <!-- Copy Button -->
+      <button type="button" class="copy-btn" id="copyDetails">
+        Copy Bank Details
+      </button>
+
+      <!-- Expected Amount -->
+      <label for="expectedAmount" style="display:none">Expected Amount</label>
+      <input type="number" id="expectedAmount" placeholder="Expected Amount (USD)" required>
+
+      <!-- Request Button -->
+      <button type="button" class="btn-primary" id="requestBtn">
+        Generate Payment Request
+      </button>
+
+    </form>
+
+    <p id="receiveStatus"></p>
+
+    </section>
+  </main>
+
+  <script type="module">
+    import { patchAccountNameInDOM } from "./scripts/account-ui.js";
+    document.addEventListener('DOMContentLoaded', () => patchAccountNameInDOM());
+  </script>
+
+  <script type="module">
+    document.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        const guardSrc = 'scripts/auth-guard.js';
+        const existing = document.querySelector('script[src="' + guardSrc + '"]');
+        if (existing) existing.remove();
+        const s = document.createElement('script');
+        s.type = 'module';
+        s.src = guardSrc + '?t=' + Date.now();
+        document.body.appendChild(s);
+      }
+    });
+  </script>
+
+  <script>
+
+    // Generate reference on load
+    function generateReference() {
+      const ref = "LMN-" + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("paymentRef").textContent = ref;
+    }
+    generateReference();
+
+    // Copy bank details
+    document.getElementById("copyDetails").addEventListener("click", () => {
+      const text = `
+${document.querySelector('[data-account-name-input]')?.value || 'Account Holder: Chala Sunan'}
+Bank Name: HS Alliance Bank
+
+Account Number: 3048291160
+Routing Number: 063100277
+SWIFT: LMBKUS33
+Reference: ${document.getElementById("paymentRef").textContent}
+      `;
+            navigator.clipboard.writeText(text);
+
+
+      const status = document.getElementById("receiveStatus");
+      status.style.color = "green";
+      status.textContent = "Bank details copied!";
+    });
+
+    // Fake payment request
+    document.getElementById("requestBtn").addEventListener("click", () => {
+      const amt = document.getElementById("expectedAmount").value;
+
+      if (!amt) {
+        alert("Please enter an expected amount.");
+        return;
+      }
+
+      const status = document.getElementById("receiveStatus");
+
+      status.style.color = "orange";
+      status.textContent = "Creating payment request...";
+
+      setTimeout(() => {
+        status.style.color = "green";
+        status.textContent =
+          `Payment request for $${amt} created successfully! ` +
+          `Share the reference number with the sender.`;
+      }, 2000);
+    });
+  </script>
+
+</body>
+</html>

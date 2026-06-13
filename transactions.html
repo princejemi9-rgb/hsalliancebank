@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions | HS Alliance Bank</title>
+
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/dashboard.css">
+
+  <style>
+    .transactions-wrapper { padding: 20px; }
+
+    .transactions-card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+    }
+
+    .transactions-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .search-filter { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .search-filter input,
+    .search-filter select {
+      padding: 10px 12px;
+      border: 1px solid #dcdcdc;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fafafa;
+    }
+
+    .tx-table { margin-top: 15px; overflow-x: auto; }
+
+    .tx-table-inner { width: 100%; border-collapse: collapse; }
+
+    .tx-table-inner thead th {
+      padding: 14px 12px;
+      background: #f4f6fc;
+      border-bottom: 2px solid #e3e7f0;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .tx-table-inner tbody td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #eee;
+      font-size: 0.92rem;
+    }
+
+    .tx-table-inner tbody tr:hover { background: #f8faff; }
+
+    .credit { color: #0a7c2f; font-weight: 600; }
+    .debit { color: #b91c1c; font-weight: 600; }
+
+    /* .nav-back { margin-bottom: 15px; } */
+    .nav-back a { text-decoration: none; font-weight: 600; color: var(--lumina-blue); }
+  </style>
+</head>
+<body>
+
+  <nav class="sidebar">
+    <img src="assets/logo.png" class="bank-logo" alt="HS Alliance Bank">
+    <ul>
+      <li><a href="dashboard.html">Overview</a></li>
+      <li><a href="send.html">Send Money</a></li>
+      <li><a href="receive.html">Receive Money</a></li>
+      <li><a href="transactions.html" class="active">Transactions</a></li>
+      <li><a href="cards.html">Cards</a></li>
+      <li><a href="bills.html">Bill Payments</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="contact.html">Support</a></li>
+
+      <li><a href="logout.html" class="logout">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="main-content">
+
+    <div class="transactions-wrapper">
+      <div class="transactions-card">
+
+        <div class="transactions-header">
+          <h2>Transaction History</h2>
+
+          <div class="search-filter">
+            <input type="text" id="searchInput" placeholder="Search by name or reference...">
+            <label style="display:none" for="typeFilter">Transaction Type</label>
+            <select id="typeFilter" aria-label="Transaction Type">
+              <option value="all">All Types</option>
+              <option value="Credit">Credit</option>
+              <option value="Debit">Debit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <div id="transactionsTableBody" class="txTableContainer"></div>
+        </div>
+
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const fallbackTx = [
+      {date:"2025-02-18", reference:"TXN-447201", party:"Chase Bank Deposit", type:"Credit", amount:"+$11,200.00"},
+      {date:"2025-02-15", reference:"TXN-992134", party:"Netflix Subscription", type:"Debit", amount:"-$15.49"},
+      {date:"2025-02-13", reference:"TXN-558921", party:"Uber Ride", type:"Debit", amount:"-$23.60"},
+      {date:"2025-02-10", reference:"TXN-320898", party:"Salary – Stripe", type:"Credit", amount:"+$250,850.00"},
+      {date:"2025-02-05", reference:"TXN-774192", party:"Amazon Marketplace", type:"Debit", amount:"-$142.78"},
+      {date:"2025-01-30", reference:"TXN-663821", party:"Apple Services", type:"Debit", amount:"-$39.99"},
+      {date:"2025-01-28", reference:"TXN-190284", party:"Savings Transfer", type:"Credit", amount:"+$5000.00"}
+    ];
+
+    function renderTransactions(list) {
+      let out = `
+      <table class="tx-table-inner">
+
+
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Reference</th>
+            <th>From / To</th>
+            <th>Type</th>
+            <th>Amount (USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+      `;
+
+      list.forEach(tx => {
+        out += `
+        <tr>
+          <td>${tx.date}</td>
+          <td>${tx.reference}</td>
+          <td>${tx.party}</td>
+          <td class="${tx.type.toLowerCase()}">${tx.type}</td>
+          <td class="${tx.type.toLowerCase()}">${tx.amount}</td>
+        </tr>`;
+      });
+
+      out += "</tbody></table>";
+      document.getElementById("transactionsTableBody").innerHTML = out;
+
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const searchInput = document.getElementById("searchInput");
+      const typeFilter = document.getElementById("typeFilter");
+
+      // Try to load JSON transactions, fallback to demo list
+      let txList = fallbackTx;
+
+      // Monthly fees are declared later in this file as `monthlyFees`,
+      // but that variable is available only after that script runs.
+      // So we merge them *after* render list creation below.
+
+      try {
+        const res = await fetch('assets/transactions.json');
+        const json = await res.json();
+        // Map JSON structure to the renderer's expected fields
+        txList = (json || []).map(tx => ({
+          date: tx.date,
+          reference: tx.reference || 'N/A',
+          party: tx.description,
+          type: tx.type,
+          amount: tx.amount,
+        }));
+
+        // If the monthly fees list exists, merge it in (prevents “fees disappear”)
+        if (typeof monthlyFees !== 'undefined' && Array.isArray(monthlyFees)) {
+          txList = txList.concat(monthlyFees.map(tx => ({
+            date: tx.date,
+            reference: tx.reference || 'N/A',
+            party: tx.party,
+            type: tx.type,
+            amount: tx.amount
+          })));
+        }
+
+        // Sort newest first by date
+        txList.sort((a, b) => new Date(b.date) - new Date(a.date));
+      } catch (e) {
+        console.log('Transactions JSON load failed, using fallbackTx');
+      }
+
+      renderTransactions(txList);
+
+
+
+      searchInput.addEventListener("input", () => {
+        const term = searchInput.value.toLowerCase();
+        const filtered = txList.filter(tx =>
+          tx.party.toLowerCase().includes(term) || tx.reference.toLowerCase().includes(term)
+        );
+        renderTransactions(filtered);
+      });
+
+
+      typeFilter.addEventListener("change", () => {
+        const type = typeFilter.value;
+        const filtered = txList.filter(tx =>
+          type === "all" ? true : tx.type === type
+        );
+        renderTransactions(filtered);
+      });
+
+    });
+  </script>
+
+
+
+
+
+  <script type="module">
+    document.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        const guardSrc = 'scripts/auth-guard.js';
+        const existing = document.querySelector('script[src="' + guardSrc + '"]');
+        if (existing) existing.remove();
+        const s = document.createElement('script');
+        s.type = 'module';
+        s.src = guardSrc + '?t=' + Date.now();
+        document.body.appendChild(s);
+      }
+    });
+  </script>
+
+</body>
+</html>

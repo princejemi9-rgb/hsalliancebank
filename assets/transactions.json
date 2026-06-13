@@ -1,0 +1,143 @@
+[
+  {
+    "date": "2026-01-22",
+    "description": "Monthly Maintenance Fee",
+    "amount": "-$54.00",
+    "type": "Debit",
+    "category": "Fees"
+  },
+  {
+    "date": "2026-02-22",
+    "description": "Monthly Maintenance Fee",
+    "amount": "-$54.00",
+    "type": "Debit",
+    "category": "Fees"
+  },
+  {
+    "date": "2026-03-22",
+    "description": "Monthly Maintenance Fee",
+    "amount": "-$54.00",
+    "type": "Debit",
+    "category": "Fees"
+  },
+  {
+    "date": "2026-04-22",
+    "description": "Monthly Maintenance Fee",
+    "amount": "-$54.00",
+    "type": "Debit",
+    "category": "Fees"
+  },
+  {
+    "date": "2026-05-22",
+    "description": "Monthly Maintenance Fee",
+    "amount": "-$54.00",
+    "type": "Debit",
+    "category": "Fees"
+  },
+  {
+    "date": "2026-06-22",
+    "description": "Monthly Maintenance Fee",
+    "amount": "-$54.00",
+    "type": "Debit",
+    "category": "Fees"
+  },
+
+  {
+    "date": "2026-01-20",
+    "description": "Transfer from Savings",
+    "amount": "+$500.00",
+    "type": "Credit",
+    "category": "Transfer"
+  },
+  {
+    "date": "2026-01-18",
+    "description": "Whole Foods Market",
+    "amount": "-$87.43",
+    "type": "Debit",
+    "category": "Groceries"
+  },
+  {
+    "date": "2026-01-17",
+    "description": "Shell Gas Station",
+    "amount": "-$62.15",
+    "type": "Debit",
+    "category": "Gas"
+  },
+  {
+    "date": "2026-01-15",
+    "description": "Direct Deposit - Employer",
+    "amount": "+$4,250.00",
+    "type": "Credit",
+    "category": "Salary"
+  },
+  {
+    "date": "2026-01-14",
+    "description": "Comcast Internet",
+    "amount": "-$89.99",
+    "type": "Debit",
+    "category": "Utilities"
+  },
+  {
+    "date": "2026-01-12",
+    "description": "Apple Music",
+    "amount": "-$10.99",
+    "type": "Debit",
+    "category": "Entertainment"
+  },
+  {
+    "date": "2026-01-11",
+    "description": "Amazon.com",
+    "amount": "-$34.99",
+    "type": "Debit",
+    "category": "Shopping"
+  },
+  {
+    "date": "2026-01-10",
+    "description": "Starbucks Coffee",
+    "amount": "-$6.25",
+    "type": "Debit",
+    "category": "Dining"
+  },
+  {
+    "date": "2026-01-08",
+    "description": "Blue Cross Insurance",
+    "amount": "-$425.00",
+    "type": "Debit",
+    "category": "Insurance"
+  },
+  {
+    "date": "2026-01-05",
+    "description": "Gym Membership",
+    "amount": "-$59.99",
+    "type": "Debit",
+    "category": "Health"
+  },
+  {
+    "date": "2026-01-01",
+    "description": "Target Department Store",
+    "amount": "-$123.47",
+    "type": "Debit",
+    "category": "Shopping"
+  },
+  {
+    "date": "2025-12-28",
+    "description": "P&G Dividend Payment",
+    "amount": "+$45.50",
+    "type": "Credit",
+    "category": "Investment"
+  },
+  {
+    "date": "2025-12-25",
+    "description": "Transfer to Sarah Johnson",
+    "amount": "-$200.00",
+    "type": "Debit",
+    "category": "Transfer"
+  },
+  {
+    "date": "2025-12-20",
+    "description": "United Airlines Ticket",
+    "amount": "-$287.60",
+    "type": "Debit",
+    "category": "Travel"
+  }
+]

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send Money | HS Alliance Bank</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/forms.css">
+<link rel="stylesheet" href="styles/bank-warning.css">
+</head>
+<body>
+  <nav class="sidebar">
+    <img src="assets/logo.png" alt="HS Alliance Bank" class="bank-logo" style="height:50px;">
+    <ul>
+      <li><a href="dashboard.html">Overview</a></li>
+      <li><a href="send.html" class="active">Send Money</a></li>
+      <li><a href="receive.html">Receive Money</a></li>
+      <li><a href="transactions.html">Transactions</a></li>
+      <li><a href="cards.html">Cards</a></li>
+      <li><a href="bills.html">Bill Payments</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="contact.html">Support</a></li>
+
+      <li><a href="logout.html" class="logout">Logout</a></li>
+      <li style="display:none" aria-hidden="true">&nbsp;</li>
+    </ul>
+  </nav>
+  
+  <main class="main-content">
+    <section class="form-section">
+    <h2>Send Money</h2>
+
+    <form id="sendMoneyForm" class="styled-form">
+
+      <label for="recipient" style="display:none">Recipient Name</label>
+      <input type="text" id="recipient" placeholder="Recipient Name" required>
+
+
+      <label for="accountNumber" style="display:none">Account Number</label>
+      <input type="text" id="accountNumber" placeholder="Account Number" required>
+
+
+      <!-- NEW FIELDS -->
+      <label for="routing" style="display:none">Routing Number</label>
+      <input type="text" id="routing" placeholder="Routing Number" required>
+
+
+      <label for="swift" style="display:none">SWIFT Code</label>
+      <input type="text" id="swift" placeholder="SWIFT Code" required>
+
+
+      <!-- BANK LIST -->
+      <select id="bankName" required title="Select Bank">
+        <option value="">Select Bank</option>
+
+        <!-- Major U.S. Banks -->
+        <option>Chase Bank USA</option>
+        <option>Bank of America</option>
+        <option>Wells Fargo</option>
+        <option>Citibank</option>
+        <option>U.S. Bank</option>
+        <option>PNC Bank</option>
+        <option>Capital One</option>
+        <option>Truist Bank</option>
+        <option>TD Bank</option>
+        <option>Regions Bank</option>
+        <option>Fifth Third Bank</option>
+        <option>KeyBank</option>
+        <option>Citizens Bank</option>
+        <option>M&T Bank</option>
+        <option>Huntington National Bank</option>
+        <option>BMO Harris Bank</option>
+        <option>Santander Bank</option>
+        <option>First Republic Bank</option>
+        <option>Northern Trust</option>
+        <option>Ally Bank</option>
+        <option>Charles Schwab Bank</option>
+        <option>Goldman Sachs Bank USA</option>
+        <option>Synchrony Bank</option>
+        <option>American Express Bank</option>
+
+        <!-- International / Existing -->
+        <option>HSBC</option>
+        <option>Barclays UK</option>
+        <option>Standard Chartered</option>
+
+        <!-- African Banks -->
+        <option>UBA</option>
+        <option>GTBank</option>
+        <option>Zenith Bank</option>
+      </select>
+
+
+      <input type="number" id="amount" placeholder="Amount (USD)" required>
+
+      <select id="currency" title="Currency">
+        <option>USD</option>
+        <option>EUR</option>
+        <option>GBP</option>
+        <option>NGN</option>
+      </select>
+
+      <button type="submit" class="btn-primary">Send</button>
+    </form>
+
+    </section>
+  </main>
+
+  <script src="scripts/bank-warning-send.js"></script>
+
+  <script type="module">
+    document.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        const guardSrc = 'scripts/auth-guard.js';
+        const existing = document.querySelector('script[src="' + guardSrc + '"]');
+        if (existing) existing.remove();
+        const s = document.createElement('script');
+        s.type = 'module';
+        s.src = guardSrc + '?t=' + Date.now();
+        document.body.appendChild(s);
+      }
+    });
+  </script>
+
+</body>
+</html>

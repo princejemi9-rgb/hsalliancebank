@@ -1,0 +1,62 @@
+:root.dark-mode,
+html.dark-mode,
+.dark-mode {
+  background: #001b4d !important;
+  color: #ffffff !important;
+}
+
+html.dark-mode body,
+.dark-mode body,
+body.dark-mode {
+  background: #001b4d !important;
+  color: #ffffff !important;
+}
+
+html.dark-mode .sidebar,
+.dark-mode .sidebar {
+  background: #001b4d !important;
+  color: #ffffff !important;
+}
+
+html.dark-mode .main-content,
+.dark-mode .main-content {
+  background: #001b4d !important;
+  color: #ffffff !important;
+}
+
+html.dark-mode .panel,
+.dark-mode .panel,
+html.dark-mode .balance-card,
+.dark-mode .balance-card,
+html.dark-mode .transactions-box,
+.dark-mode .transactions-box,
+html.dark-mode .summary-box,
+.dark-mode .summary-box,
+html.dark-mode .quick-actions,
+.dark-mode .quick-actions {
+  background: #0b1437 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+html.dark-mode input,
+html.dark-mode select,
+html.dark-mode textarea,
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+  background: #0b1437 !important;
+  color: #ffffff !important;
+  border-color: rgba(255,255,255,0.2) !important;
+}
+
+html.dark-mode .muted,
+.dark-mode .muted {
+  color: rgba(255,255,255,0.7) !important;
+}
+
+html.dark-mode a,
+.dark-mode a {
+  color: #8fd3ff !important;
+}
+

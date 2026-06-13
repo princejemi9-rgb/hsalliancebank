@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bill Payments | HS Alliance Bank</title>
+  <link rel="stylesheet" href="styles/global.css">
+  <link rel="stylesheet" href="styles/forms.css">
+</head>
+<body>
+  <nav class="sidebar">
+    <img src="assets/logo.png" class="bank-logo" alt="HS Alliance Bank">
+    <ul>
+      <li><a href="dashboard.html">Overview</a></li>
+      <li><a href="send.html">Send Money</a></li>
+      <li><a href="receive.html">Receive Money</a></li>
+      <li><a href="transactions.html">Transactions</a></li>
+      <li><a href="cards.html">Cards</a></li>
+      <li><a href="bills.html" class="active">Bill Payments</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="contact.html">Support</a></li>
+
+      <li><a href="logout.html" class="logout">Logout</a></li>
+      <li style="display:none" aria-hidden="true">&nbsp;</li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <section class="form-section">
+    <h2>Bill Payments</h2>
+
+    <!-- INFO BANNER -->
+    <div class="info-banner">
+      Manage and pay your recurring bills securely from your HS Alliance account.
+    </div>
+
+    <!-- BILL CATEGORIES -->
+    <div class="bill-categories">
+      <div class="bill-card">⚡ Electricity</div>
+      <div class="bill-card">🌐 Internet</div>
+      <div class="bill-card">💧 Water</div>
+      <div class="bill-card">📺 TV</div>
+      <div class="bill-card">📱 Mobile</div>
+      <div class="bill-card">🏠 Rent</div>
+    </div>
+
+    <!-- PAY BILL FORM -->
+    <form id="billsForm" class="styled-form">
+      <h3>Pay a Bill</h3>
+
+      <select id="billType" required title="Select Bill Type">
+        <option value="">Select Bill Type</option>
+        <option>Electricity</option>
+        <option>Internet</option>
+        <option>Water</option>
+        <option>TV Subscription</option>
+        <option>Mobile Recharge</option>
+        <option>Rent</option>
+      </select>
+
+      <input type="text" id="billAccount" placeholder="Account / Customer ID" required>
+      <input type="number" id="billAmount" placeholder="Amount (USD)" required>
+
+      <button type="submit" class="btn-primary">Pay Bill</button>
+    </form>
+
+    <!-- SAVED BILLERS -->
+    <div class="saved-billers">
+      <h3>Saved Billers</h3>
+      <ul>
+        <li>Florida Power & Light — <span>$124.00</span></li>
+        <li>AT&T Internet — <span>$89.99</span></li>
+        <li>Netflix Subscription — <span>$19.99</span></li>
+      </ul>
+    </div>
+
+    <!-- RECENT PAYMENTS -->
+    <div class="recent-bills">
+      <h3>Recent Bill Payments</h3>
+      <table>
+        <tr>
+          <th>Bill</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>Electricity</td>
+          <td>$124.00</td>
+          <td class="paid">Paid</td>
+        </tr>
+        <tr>
+          <td>Internet</td>
+          <td>$89.99</td>
+          <td class="paid">Paid</td>
+        </tr>
+        <tr>
+          <td>TV Subscription</td>
+          <td>$19.99</td>
+          <td class="pending">Pending</td>
+        </tr>
+      </table>
+    </div>
+
+    <p id="billStatus"></p>
+    </section>
+  </main>
+
+  <script type="module" src="scripts/app.js"></script>
+
+  <script type="module">
+    document.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        const guardSrc = 'scripts/auth-guard.js';
+        const existing = document.querySelector('script[src="' + guardSrc + '"]');
+        if (existing) existing.remove();
+        const s = document.createElement('script');
+        s.type = 'module';
+        s.src = guardSrc + '?t=' + Date.now();
+        document.body.appendChild(s);
+      }
+    });
+  </script>
+</body>
+</html>
+
